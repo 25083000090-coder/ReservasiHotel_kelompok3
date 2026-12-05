@@ -1,3 +1,6 @@
+
+from riwayat import catat_riwayat
+
 def hapus_reservasi(daftar_reservasi):
     print("\n=== HAPUS RESERVASI ===")
 
@@ -29,6 +32,23 @@ def hapus_reservasi(daftar_reservasi):
     ).strip().lower()
 
     if konfirmasi == "y":
+        # Menyimpan ringkasan sebelum data dihapus
+        ringkasan = (
+            f"{data['jenis']}; "
+            f"{data['tanggal']}; "
+            f"{data['detail']}; "
+            f"Status: {data['status']}"
+        )
+
+        # Mencatat riwayat penghapusan
+        catat_riwayat(
+            "HAPUS",
+            data["kode_reservasi"],
+            data["nama_pemesan"],
+            ringkasan,
+            "-"
+        )
+
         daftar_reservasi.pop(indeks_ditemukan)
 
         print(

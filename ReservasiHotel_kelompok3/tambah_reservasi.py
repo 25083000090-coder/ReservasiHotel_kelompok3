@@ -1,4 +1,5 @@
 from datetime import datetime
+from riwayat import catat_riwayat
 
 def tambah_reservasi(daftar_reservasi):
     print("\n=== TAMBAH RESERVASI KAMAR HOTEL ===")
@@ -54,6 +55,20 @@ def tambah_reservasi(daftar_reservasi):
     }
 
     daftar_reservasi.append(reservasi)
+        # Mencatat riwayat penambahan reservasi
+    ringkasan = (
+        f"{reservasi['jenis']}; "
+        f"{reservasi['tanggal']}; "
+        f"{reservasi['detail']}"
+    )
+
+    catat_riwayat(
+        "TAMBAH",
+        kode,
+        nama,
+        "-",
+        ringkasan
+    )
 
     print(
         f"Reservasi {kode} atas nama {nama} "

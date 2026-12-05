@@ -1,4 +1,6 @@
+from riwayat import catat_riwayat
 def update_reservasi(daftar_reservasi):
+
     print("\n=== UPDATE STATUS RESERVASI ===")
 
     kode = input("Masukkan kode reservasi: ").strip()
@@ -37,8 +39,18 @@ def update_reservasi(daftar_reservasi):
     status_lama = data_ditemukan["status"]
     data_ditemukan["status"] = status_baru
 
+        # Mencatat riwayat perubahan status
+    catat_riwayat(
+        "UBAH_STATUS",
+        kode,
+        data_ditemukan["nama_pemesan"],
+        status_lama,
+        status_baru
+    )
+
     print(
         f"Status reservasi {kode} atas nama "
         f"{data_ditemukan['nama_pemesan']} berhasil diperbarui: "
         f"{status_lama} menjadi {status_baru}."
     )
+    

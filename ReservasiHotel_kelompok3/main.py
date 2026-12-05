@@ -6,6 +6,13 @@ from update_reservasi import update_reservasi
 from filter_reservasi import filter_reservasi
 from hapus_reservasi import hapus_reservasi
 
+# Mengimpor fungsi riwayat
+from riwayat import (
+    tampilkan_seluruh_riwayat,
+    cari_riwayat,
+    tampilkan_riwayat_terbaru
+)
+
 
 def menu_uji_coba():
     daftar_reservasi = []
@@ -20,6 +27,9 @@ def menu_uji_coba():
         print("4. Update Reservasi")
         print("5. Filter Reservasi")
         print("6. Hapus Reservasi")
+        print("7. Seluruh Riwayat Reservasi")
+        print("8. Cari Riwayat Berdasarkan Kode")
+        print("9. Tampilkan N Riwayat Terbaru")
         print("0. Keluar")
         print("=" * 45)
 
@@ -42,6 +52,15 @@ def menu_uji_coba():
 
         elif pilihan == "6":
             hapus_reservasi(daftar_reservasi)
+
+        elif pilihan == "7":
+            tampilkan_seluruh_riwayat()
+
+        elif pilihan == "8":
+            cari_riwayat()
+
+        elif pilihan == "9":
+            tampilkan_riwayat_terbaru()
 
         elif pilihan == "0":
             print("Uji coba selesai.")
