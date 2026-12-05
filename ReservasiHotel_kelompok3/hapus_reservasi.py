@@ -1,5 +1,7 @@
 
+from undo import rekam_undo
 from riwayat import catat_riwayat
+
 
 def hapus_reservasi(daftar_reservasi):
     print("\n=== HAPUS RESERVASI ===")
@@ -8,6 +10,7 @@ def hapus_reservasi(daftar_reservasi):
 
     indeks_ditemukan = None
 
+    # Mencari reservasi berdasarkan kode
     for indeks, data in enumerate(daftar_reservasi):
         if data["kode_reservasi"].lower() == kode.lower():
             indeks_ditemukan = indeks
@@ -19,6 +22,7 @@ def hapus_reservasi(daftar_reservasi):
 
     data = daftar_reservasi[indeks_ditemukan]
 
+    # Menampilkan detail reservasi
     print("\nDetail reservasi yang akan dihapus:")
     print(f"Kode         : {data['kode_reservasi']}")
     print(f"Nama pemesan : {data['nama_pemesan']}")
@@ -32,6 +36,19 @@ def hapus_reservasi(daftar_reservasi):
     ).strip().lower()
 
     if konfirmasi == "y":
+
+        # Menyimpan salinan data dan posisi sebelum dihapus
+        data_pulih = data.copy()
+        posisi = indeks_ditemukan
+
+        # Merekam aksi penghapusan ke Stack Undo
+        rekam_undo(
+            "HAPUS",
+            data["kode_reservasi"],
+            data_pulih,
+            posisi
+        )
+
         # Menyimpan ringkasan sebelum data dihapus
         ringkasan = (
             f"{data['jenis']}; "
@@ -40,7 +57,7 @@ def hapus_reservasi(daftar_reservasi):
             f"Status: {data['status']}"
         )
 
-        # Mencatat riwayat penghapusan
+        # Mencatat riwayat penghapusan Addendum 2
         catat_riwayat(
             "HAPUS",
             data["kode_reservasi"],
@@ -49,11 +66,13 @@ def hapus_reservasi(daftar_reservasi):
             "-"
         )
 
+        # Menghapus reservasi dari daftar
         daftar_reservasi.pop(indeks_ditemukan)
 
         print(
             f"Reservasi {data['kode_reservasi']} atas nama "
             f"{data['nama_pemesan']} berhasil dihapus dari sistem."
         )
+
     else:
         print("Penghapusan dibatalkan.")

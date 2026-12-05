@@ -1,5 +1,8 @@
+
+from undo import rekam_undo
 from datetime import datetime
 from riwayat import catat_riwayat
+
 
 def tambah_reservasi(daftar_reservasi):
     print("\n=== TAMBAH RESERVASI KAMAR HOTEL ===")
@@ -54,8 +57,10 @@ def tambah_reservasi(daftar_reservasi):
         "status": "Aktif"
     }
 
+    # Menambahkan reservasi ke daftar
     daftar_reservasi.append(reservasi)
-        # Mencatat riwayat penambahan reservasi
+
+    # Mencatat riwayat penambahan reservasi
     ringkasan = (
         f"{reservasi['jenis']}; "
         f"{reservasi['tanggal']}; "
@@ -68,6 +73,13 @@ def tambah_reservasi(daftar_reservasi):
         nama,
         "-",
         ringkasan
+    )
+
+    # Merekam aksi untuk fitur Undo
+    rekam_undo(
+        "TAMBAH",
+        kode,
+        "-"
     )
 
     print(

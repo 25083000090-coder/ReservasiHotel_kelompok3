@@ -13,6 +13,9 @@ from riwayat import (
     tampilkan_riwayat_terbaru
 )
 
+# Mengimpor fungsi Undo
+from undo import undo_aksi, lihat_aksi_terakhir
+
 
 def menu_uji_coba():
     daftar_reservasi = []
@@ -30,6 +33,8 @@ def menu_uji_coba():
         print("7. Seluruh Riwayat Reservasi")
         print("8. Cari Riwayat Berdasarkan Kode")
         print("9. Tampilkan N Riwayat Terbaru")
+        print("10. Undo Aksi Terakhir")
+        print("11. Lihat Aksi Terakhir")
         print("0. Keluar")
         print("=" * 45)
 
@@ -61,6 +66,12 @@ def menu_uji_coba():
 
         elif pilihan == "9":
             tampilkan_riwayat_terbaru()
+
+        elif pilihan == "10":
+            undo_aksi(daftar_reservasi)
+
+        elif pilihan == "11":
+            lihat_aksi_terakhir()
 
         elif pilihan == "0":
             print("Uji coba selesai.")
