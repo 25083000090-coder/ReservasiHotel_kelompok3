@@ -94,6 +94,7 @@ def tampilkan_seluruh_riwayat():
     tambah = 0
     ubah = 0
     hapus = 0
+    waiting_naik = 0
 
     print("\n========== SELURUH RIWAYAT RESERVASI ==========")
     cetak_header()
@@ -108,15 +109,21 @@ def tampilkan_seluruh_riwayat():
             ubah += 1
         elif data["aksi"] == "HAPUS":
             hapus += 1
+        elif data["aksi"] == "WAITING_NAIK":
+            waiting_naik += 1
 
         bantu = bantu.next
 
     print("-" * 120)
     print("\nRINGKASAN RIWAYAT")
-    print("TAMBAH      :", tambah)
-    print("UBAH_STATUS :", ubah)
-    print("HAPUS       :", hapus)
-    print("TOTAL       :", tambah + ubah + hapus)
+    print("TAMBAH       :", tambah)
+    print("UBAH_STATUS  :", ubah)
+    print("HAPUS        :", hapus)
+    print("WAITING_NAIK :", waiting_naik)
+    print(
+        "TOTAL        :",
+        tambah + ubah + hapus + waiting_naik
+    )
 
 
 # R3: Mencari riwayat berdasarkan kode reservasi

@@ -2,6 +2,7 @@
 from undo import rekam_undo
 from datetime import datetime
 from riwayat import catat_riwayat
+from antrean import cek_slot_tersedia
 
 
 def tambah_reservasi(daftar_reservasi):
@@ -48,6 +49,7 @@ def tambah_reservasi(daftar_reservasi):
         print("Format tanggal tidak valid. Gunakan YYYY-MM-DD.")
         return
 
+    # Membuat data reservasi
     reservasi = {
         "kode_reservasi": kode,
         "nama_pemesan": nama,
@@ -56,6 +58,36 @@ def tambah_reservasi(daftar_reservasi):
         "tanggal": tanggal,
         "status": "Aktif"
     }
+
+    # Pemeriksaan ketersediaan slot (Q2)
+    tersedia, jumlah, kuota, jumlah_waiting = (
+        cek_slot_tersedia(
+            daftar_reservasi,
+            reservasi["detail"],
+            reservasi["tanggal"]
+        )
+    )
+
+    if not tersedia:
+
+        if jumlah >= kuota:
+            print(
+                f"Slot {reservasi['detail']} pada "
+                f"{tanggal} tidak tersedia "
+                f"(terisi {jumlah} dari {kuota}). "
+                "Gunakan menu Daftar waiting list."
+            )
+
+        else:
+            print(
+                f"Slot {reservasi['detail']} pada "
+                f"{tanggal} tidak tersedia "
+                f"(ada {jumlah_waiting} pemesan "
+                "di waiting list). "
+                "Gunakan menu Daftar waiting list."
+            )
+
+        return
 
     # Menambahkan reservasi ke daftar
     daftar_reservasi.append(reservasi)

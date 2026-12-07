@@ -16,27 +16,50 @@ from riwayat import (
 # Mengimpor fungsi Undo
 from undo import undo_aksi, lihat_aksi_terakhir
 
+# Mengimpor fungsi Waiting List
+from waiting_list import (
+    daftar_waiting_list,
+    naikkan_waiting_list,
+    tampilkan_waiting_list
+)
+
 
 def menu_uji_coba():
     daftar_reservasi = []
 
     while True:
-        print("\n" + "=" * 45)
-        print("          SISTEM RESERVASI HOTEL")
-        print("=" * 45)
+        print("\n" + "=" * 50)
+        print("           SISTEM RESERVASI HOTEL")
+        print("=" * 50)
+
         print("1. Tambah Reservasi")
         print("2. Tampilkan Reservasi")
         print("3. Cari Reservasi")
         print("4. Update Reservasi")
         print("5. Filter Reservasi")
         print("6. Hapus Reservasi")
+
+        print("-" * 50)
+
         print("7. Seluruh Riwayat Reservasi")
         print("8. Cari Riwayat Berdasarkan Kode")
         print("9. Tampilkan N Riwayat Terbaru")
+
+        print("-" * 50)
+
         print("10. Undo Aksi Terakhir")
         print("11. Lihat Aksi Terakhir")
+
+        print("-" * 50)
+
+        print("12. Daftar Waiting List")
+        print("13. Naikkan dari Waiting List")
+        print("14. Lihat Waiting List")
+
+        print("-" * 50)
+
         print("0. Keluar")
-        print("=" * 45)
+        print("=" * 50)
 
         pilihan = input("Pilih menu: ").strip()
 
@@ -73,8 +96,17 @@ def menu_uji_coba():
         elif pilihan == "11":
             lihat_aksi_terakhir()
 
+        elif pilihan == "12":
+            daftar_waiting_list(daftar_reservasi)
+
+        elif pilihan == "13":
+            naikkan_waiting_list(daftar_reservasi)
+
+        elif pilihan == "14":
+            tampilkan_waiting_list(daftar_reservasi)
+
         elif pilihan == "0":
-            print("Uji coba selesai.")
+            print("\nUji coba selesai.")
             break
 
         else:

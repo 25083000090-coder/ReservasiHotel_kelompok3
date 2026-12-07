@@ -1,24 +1,23 @@
 
-# Class Stack untuk menyimpan aksi yang bisa di-Undo
-
 from riwayat import catat_riwayat
 
 
+# Struktur data Stack untuk menyimpan aksi yang dapat di-Undo
 class Stack:
     def __init__(self):
         self._items = []
 
-    # Menambahkan aksi ke bagian atas Stack
+    # Menambahkan aksi ke dalam Stack
     def push(self, item):
         self._items.append(item)
 
-    # Mengambil dan menghapus aksi paling atas
+    # Mengambil dan menghapus aksi terakhir
     def pop(self):
         if self.is_empty():
             return None
         return self._items.pop()
 
-    # Melihat aksi paling atas tanpa menghapusnya
+    # Melihat aksi terakhir tanpa menghapusnya
     def peek(self):
         if self.is_empty():
             return None
@@ -32,12 +31,17 @@ class Stack:
     def size(self):
         return len(self._items)
 
+    # Mengosongkan seluruh aksi Undo
+    def clear(self):
+        while not self.is_empty():
+            self.pop()
 
-# Membuat objek Stack untuk menyimpan aksi Undo
+
+# Stack untuk menyimpan riwayat aksi yang dapat dibatalkan
 stack_undo = Stack()
 
 
-# Fungsi untuk merekam aksi yang bisa dibatalkan
+# Merekam aksi yang dapat di-Undo
 def rekam_undo(aksi, kode, data_pulih, posisi=None):
     entri = {
         "aksi": aksi,
@@ -45,20 +49,18 @@ def rekam_undo(aksi, kode, data_pulih, posisi=None):
         "data_pulih": data_pulih
     }
 
-    # Posisi digunakan untuk aksi HAPUS
     if posisi is not None:
         entri["posisi"] = posisi
 
     stack_undo.push(entri)
 
 
-# Fungsi untuk membatalkan aksi terakhir
+# Membatalkan aksi terakhir
 def undo_aksi(daftar_reservasi):
     if stack_undo.is_empty():
-        print("Tidak ada aksi yang dapat di-Undo.")
+        print("\nTidak ada aksi yang dapat di-Undo.")
         return
 
-    # Mengambil aksi terakhir dari Stack
     entri = stack_undo.pop()
 
     aksi = entri["aksi"]
@@ -67,30 +69,29 @@ def undo_aksi(daftar_reservasi):
 
     nama = "-"
 
-    # Undo aksi TAMBAH
+    # Membatalkan penambahan reservasi
     if aksi == "TAMBAH":
-        for indeks, data in enumerate(daftar_reservasi):
-            if data["kode_reservasi"].lower() == kode.lower():
+        for i, data in enumerate(daftar_reservasi):
+            if data["kode_reservasi"] == kode:
                 nama = data["nama_pemesan"]
-                daftar_reservasi.pop(indeks)
+                daftar_reservasi.pop(i)
                 break
 
         pesan = "Penambahan reservasi dibatalkan."
 
-    # Undo aksi UBAH_STATUS
+    # Mengembalikan status reservasi sebelumnya
     elif aksi == "UBAH_STATUS":
         for data in daftar_reservasi:
-            if data["kode_reservasi"].lower() == kode.lower():
+            if data["kode_reservasi"] == kode:
                 nama = data["nama_pemesan"]
                 data["status"] = data_pulih
                 break
 
         pesan = "Status reservasi berhasil dikembalikan."
 
-    # Undo aksi HAPUS
+    # Mengembalikan reservasi yang telah dihapus
     elif aksi == "HAPUS":
         nama = data_pulih["nama_pemesan"]
-
         posisi = entri["posisi"]
 
         daftar_reservasi.insert(posisi, data_pulih)
@@ -98,10 +99,10 @@ def undo_aksi(daftar_reservasi):
         pesan = "Reservasi yang dihapus berhasil dikembalikan."
 
     else:
-        print("Jenis aksi tidak dikenali.")
+        print("\nJenis aksi tidak dikenali.")
         return
 
-    # Mencatat proses Undo ke Linked List riwayat
+    # Mencatat proses Undo ke dalam riwayat
     catat_riwayat(
         "UNDO",
         kode,
@@ -115,10 +116,9 @@ def undo_aksi(daftar_reservasi):
     print(f"Aksi dibatalkan: {aksi}")
 
 
-# Fungsi untuk melihat jumlah dan aksi terakhir
+# Menampilkan informasi Stack Undo
 def lihat_aksi_terakhir():
     print("\n=== INFORMASI STACK UNDO ===")
-
     print(f"Jumlah aksi yang dapat di-Undo: {stack_undo.size()}")
 
     if stack_undo.is_empty():
