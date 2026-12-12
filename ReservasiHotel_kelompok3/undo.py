@@ -37,7 +37,12 @@ class Stack:
 
 
 # Stack untuk menyimpan riwayat aksi yang dapat dibatalkan
-stack_undo = Stack()
+class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, item):
+        self._items.append(item)
 
 
 # Merekam aksi yang dapat di-Undo
