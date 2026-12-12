@@ -208,27 +208,13 @@ Menu utama program terdiri dari:
 - Visual Studio Code atau editor kode lainnya.
 - Repository proyek sudah diunduh atau di-clone dari GitHub.
 
-### Langkah Menjalankan Program
 
-**1. Clone repository**
+** CLONE REPOSITORY **
 
 ```bash
 git clone https://github.com/25083000090-coder/ReservasiHotel_kelompok3.git
 ```
 
-**2. Masuk ke folder repository**
-
-```bash
-cd ReservasiHotel_kelompok3
-```
-
-**3. Jalankan program utama**
-
-```bash
-python main.py
-```
-
-Setelah program dijalankan, menu utama Sistem Reservasi Hotel akan ditampilkan pada terminal. Pengguna dapat memilih nomor menu sesuai fitur yang ingin digunakan.
 
 ## 8. Pembagian Tugas dan Pengelolaan Branch
 
