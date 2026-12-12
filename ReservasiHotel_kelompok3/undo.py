@@ -1,10 +1,9 @@
-
 from riwayat import catat_riwayat
 
 
 # Struktur data Stack untuk menyimpan aksi yang dapat di-Undo
 class Stack:
-    def __init__(self):
+    def _init_(self):
         self._items = []
 
     # Menambahkan aksi ke dalam Stack
@@ -88,44 +87,3 @@ def undo_aksi(daftar_reservasi):
                 break
 
         pesan = "Status reservasi berhasil dikembalikan."
-
-    # Mengembalikan reservasi yang telah dihapus
-    elif aksi == "HAPUS":
-        nama = data_pulih["nama_pemesan"]
-        posisi = entri["posisi"]
-
-        daftar_reservasi.insert(posisi, data_pulih)
-
-        pesan = "Reservasi yang dihapus berhasil dikembalikan."
-
-    else:
-        print("\nJenis aksi tidak dikenali.")
-        return
-
-    # Mencatat proses Undo ke dalam riwayat
-    catat_riwayat(
-        "UNDO",
-        kode,
-        nama,
-        aksi,
-        "Aksi berhasil dibatalkan"
-    )
-
-    print(f"\n{pesan}")
-    print(f"Kode reservasi: {kode}")
-    print(f"Aksi dibatalkan: {aksi}")
-
-
-# Menampilkan informasi Stack Undo
-def lihat_aksi_terakhir():
-    print("\n=== INFORMASI STACK UNDO ===")
-    print(f"Jumlah aksi yang dapat di-Undo: {stack_undo.size()}")
-
-    if stack_undo.is_empty():
-        print("Belum ada aksi yang dapat dibatalkan.")
-    else:
-        aksi = stack_undo.peek()
-
-        print("Aksi terakhir:")
-        print(f"Jenis aksi: {aksi['aksi']}")
-        print(f"Kode reservasi: {aksi['kode_reservasi']}")
