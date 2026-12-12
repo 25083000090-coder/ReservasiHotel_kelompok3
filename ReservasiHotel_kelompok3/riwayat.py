@@ -1,4 +1,3 @@
-
 from datetime import datetime
 
 
@@ -81,7 +80,6 @@ def cetak_baris(data):
         f"{data['nilai_lama']:<20}"
         f"{data['nilai_baru']}"
     )
-
 
 # R2: Menampilkan seluruh riwayat
 def tampilkan_seluruh_riwayat():

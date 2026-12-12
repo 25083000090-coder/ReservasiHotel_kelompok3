@@ -2,7 +2,7 @@
 import antrean
 from datetime import datetime
 from riwayat import catat_riwayat
-from undo import stack_undo
+from undo import stack_undo, rekam_undo
 
 
 # ==========================================
@@ -10,6 +10,7 @@ from undo import stack_undo
 # ==========================================
 
 def daftar_waiting_list(daftar_reservasi):
+
     print("\n=== DAFTAR WAITING LIST ===")
 
     nama = input("Masukkan nama pemesan: ").strip()
@@ -90,6 +91,7 @@ def daftar_waiting_list(daftar_reservasi):
 # ==========================================
 
 def naikkan_waiting_list(daftar_reservasi):
+
     print("\n=== NAIKKAN DARI WAITING LIST ===")
 
     detail = input("Masukkan detail slot: ").strip()
@@ -160,6 +162,10 @@ def naikkan_waiting_list(daftar_reservasi):
 
         print("Pilihan hanya boleh y, t, atau n.")
 
+    # --------------------------------------
+    # MEMBATALKAN PROSES
+    # --------------------------------------
+
     if pilihan == "n":
         print(
             f"Proses dibatalkan. Pemesan "
@@ -168,7 +174,12 @@ def naikkan_waiting_list(daftar_reservasi):
         )
         return
 
+    # --------------------------------------
+    # PEMESAN TIDAK JADI
+    # --------------------------------------
+
     if pilihan == "t":
+
         queue.dequeue()
 
         print(
@@ -177,8 +188,12 @@ def naikkan_waiting_list(daftar_reservasi):
         )
         return
 
-    # Validasi kode reservasi sebelum dequeue
+    # --------------------------------------
+    # VALIDASI KODE RESERVASI
+    # --------------------------------------
+
     while True:
+
         kode = input(
             "Masukkan kode reservasi baru "
             "(atau ketik batal): "
@@ -203,7 +218,10 @@ def naikkan_waiting_list(daftar_reservasi):
 
         break
 
-    # Membuat reservasi baru
+    # --------------------------------------
+    # MEMBUAT RESERVASI BARU
+    # --------------------------------------
+
     reservasi_baru = {
         "kode_reservasi": kode,
         "nama_pemesan": pemesan["nama_pemesan"],
@@ -213,13 +231,30 @@ def naikkan_waiting_list(daftar_reservasi):
         "status": "Aktif"
     }
 
-    # Pemesan dikeluarkan setelah validasi berhasil
+    # Menyimpan data untuk proses Undo
+    data_undo = {
+        "reservasi": reservasi_baru.copy(),
+        "waiting": pemesan.copy(),
+        "kunci": kunci
+    }
+
+    # Mengeluarkan pemesan dari antrean
     queue.dequeue()
 
     # Memasukkan reservasi ke daftar utama
     daftar_reservasi.append(reservasi_baru)
 
-    # Mencatat riwayat WAITING_NAIK
+    # Merekam aksi agar bisa di-Undo
+    rekam_undo(
+        "WAITING_NAIK",
+        kode,
+        data_undo
+    )
+
+    # --------------------------------------
+    # MENCATAT RIWAYAT WAITING NAIK
+    # --------------------------------------
+
     ringkasan = (
         f"{reservasi_baru['jenis']}; "
         f"{reservasi_baru['tanggal']}; "
@@ -234,8 +269,9 @@ def naikkan_waiting_list(daftar_reservasi):
         ringkasan
     )
 
-    # Mengosongkan Stack Undo
-    stack_undo.clear()
+    # --------------------------------------
+    # MENAMPILKAN HASIL
+    # --------------------------------------
 
     print(
         f"\nPemesan {pemesan['nama_pemesan']} "
@@ -250,6 +286,7 @@ def naikkan_waiting_list(daftar_reservasi):
 # ==========================================
 
 def tampilkan_waiting_list(daftar_reservasi):
+
     print("\n=== SELURUH WAITING LIST ===")
 
     ada_data = False
@@ -274,11 +311,13 @@ def tampilkan_waiting_list(daftar_reservasi):
         )
 
         print("\n" + "=" * 70)
+
         print(
             f"Slot: {detail} pada {tanggal} "
             f"(kuota {antrean.KUOTA_SLOT}, "
             f"terisi {jumlah}, menunggu {queue.size()})"
         )
+
         print("=" * 70)
 
         print(
@@ -291,6 +330,7 @@ def tampilkan_waiting_list(daftar_reservasi):
         print("-" * 70)
 
         for posisi, data in enumerate(daftar, start=1):
+
             print(
                 f"{posisi:<10}"
                 f"{data['no_waiting']:<15}"

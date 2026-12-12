@@ -42,19 +42,12 @@ class Queue:
 
 
 def buat_kunci_slot(detail, tanggal):
-    """
-    Membuat kunci slot.
-    Huruf besar/kecil tidak dibedakan dan
-    spasi di awal/akhir diabaikan.
-    """
+
     return (detail.strip().lower(), tanggal)
 
 
 def hitung_penghuni_slot(daftar_reservasi, detail, tanggal):
-    """
-    Menghitung reservasi yang menempati slot.
-    Status Aktif dan Selesai tetap dihitung.
-    """
+    
     jumlah = 0
 
     kunci_dicari = buat_kunci_slot(detail, tanggal)
@@ -75,10 +68,7 @@ def hitung_penghuni_slot(daftar_reservasi, detail, tanggal):
 
 
 def cek_slot_tersedia(daftar_reservasi, detail, tanggal):
-    """
-    Mengembalikan informasi ketersediaan slot:
-    tersedia, jumlah penghuni, kuota, jumlah waiting list.
-    """
+    
     jumlah = hitung_penghuni_slot(
         daftar_reservasi,
         detail,
