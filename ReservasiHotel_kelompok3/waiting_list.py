@@ -401,3 +401,64 @@ def naikkan_waiting_list(daftar_reservasi):
         f"pada {tanggal} berstatus Aktif."
     )
 
+# ==========================================
+# Q6 - LIHAT WAITING LIST
+# ==========================================
+
+def tampilkan_waiting_list(daftar_reservasi):
+    print("\n=== SELURUH WAITING LIST ===")
+
+    ada_data = False
+
+    for kunci, queue in antrean.waiting_list.items():
+
+        if queue.is_empty():
+            continue
+
+        ada_data = True
+
+        daftar = queue.to_list()
+        pemesan_depan = queue.front()
+
+        detail = pemesan_depan["detail"]
+        tanggal = pemesan_depan["tanggal"]
+
+        jumlah = antrean.hitung_penghuni_slot(
+            daftar_reservasi,
+            detail,
+            tanggal
+        )
+
+        print("\n" + "=" * 70)
+        print(
+            f"Slot: {detail} pada {tanggal} "
+            f"(kuota {antrean.KUOTA_SLOT}, "
+            f"terisi {jumlah}, menunggu {queue.size()})"
+        )
+        print("=" * 70)
+
+        print(
+            f"{'Posisi':<10}"
+            f"{'No. Waiting':<15}"
+            f"{'Nama Pemesan':<25}"
+            f"{'Jenis':<15}"
+        )
+
+        print("-" * 70)
+
+        for posisi, data in enumerate(daftar, start=1):
+            print(
+                f"{posisi:<10}"
+                f"{data['no_waiting']:<15}"
+                f"{data['nama_pemesan']:<25}"
+                f"{data['jenis']:<15}"
+            )
+
+        print("-" * 70)
+
+        print(
+            f"Berikutnya: {queue.front()['nama_pemesan']}."
+        )
+
+    if not ada_data:
+        print("Belum ada waiting list.")
